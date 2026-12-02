@@ -8,31 +8,31 @@ def get_input_text(path_to_file):
 
     return file_content
 
-def get_input_lines(path_to_file):
-    return path_to_file.split()
+def get_most_often_ids(file_content):
+    lines = Counter(file_content.split())
 
-def get_input_mode(lines):
-    list_of_lines = Counter(lines)
+    most_often_ids = lines.most_common(3)
 
-    mode = list_of_lines.most_common(3)
+    if len(most_often_ids) < 3:
+        print("Esse arquivo não possui três ids qua aparecem mais de uma vez")
 
-    return mode
-
-def multply(mode):
-    number_one = int(mode[0][0])
-    number_two = int(mode[1][0])
-    number_three = int(mode[2][0])
+    number_one = int(most_often_ids[0][0])
+    number_two = int(most_often_ids[1][0])
+    number_three = int(most_often_ids[2][0])
 
     return number_one * number_two * number_three
 
 def main():
-    path_to_file = sys.argv[1]
+    if len(sys.argv) != 2:
+        print("Precisa indicar o arquivo para ser lido")
+        sys.exit(1)
 
-    file_content = get_input_text(path_to_file)
-    lines = get_input_lines(file_content)
-    mode = get_input_mode(lines)
-    result = multply(mode)
+    file = sys.argv[1]
+
+    file_content = get_input_text(file)
+    result = get_most_often_ids(file_content)
 
     print(result)
 
-main()
+if __name__ == "__main__":
+    main()
