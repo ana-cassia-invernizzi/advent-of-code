@@ -8,17 +8,24 @@ def get_input_text(path_to_file):
 
     return file_content
 
-def get_most_often_ids(file_content):
-    lines = Counter(file_content.split())
+def get_text_lines(file_content):
+    return Counter(file_content.split())
 
+def get_most_often_ids(lines):
     most_often_ids = lines.most_common(3)
-
-    if len(most_often_ids) < 3:
-        print("Esse arquivo não possui três ids qua aparecem mais de uma vez")
 
     number_one = int(most_often_ids[0][0])
     number_two = int(most_often_ids[1][0])
     number_three = int(most_often_ids[2][0])
+
+    return number_one * number_two * number_three
+
+def get_least_often_ids(lines):
+    least_often_ids = lines.most_common()[-3:]
+
+    number_one = int(least_often_ids[0][0])
+    number_two = int(least_often_ids[1][0])
+    number_three = int(least_often_ids[2][0])
 
     return number_one * number_two * number_three
 
@@ -30,9 +37,13 @@ def main():
     file = sys.argv[1]
 
     file_content = get_input_text(file)
-    result = get_most_often_ids(file_content)
+    lines = get_text_lines(file_content)
 
-    print(result)
+    most_often_result = get_most_often_ids(lines)
+    least_often_result = get_least_often_ids(lines)
+
+    print(f"Multiply of the most often: {most_often_result}")
+    print(f"Multiply of the least often: {least_often_result}")
 
 if __name__ == "__main__":
     main()
